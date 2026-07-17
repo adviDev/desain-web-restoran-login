@@ -81,10 +81,6 @@ li a:hover, ul li .current, li button:hover{
     font-size: 1.7rem;
 }
 
-/* nav li:nth-child(4):hover{
-    background-color: red;
-} */
-
 .intro-section{
     background: url(images/bg.png) no-repeat center;
     background-size: cover;
