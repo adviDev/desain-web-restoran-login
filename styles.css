@@ -37,6 +37,7 @@ header{
     width: 100%;
     background-color: var(--bg-primary);
     position: fixed;
+    z-index: 90;
 }
 
 .header{
@@ -110,7 +111,7 @@ li a:hover, ul li .current{
 }
 
 .p-head span {display: block;}
-.white-text{color: var(--white-text); margin-bottom: 2.5rem;}
+.white-text{color: var(--white-text) !important; margin-bottom: 2.5rem;}
 
 .btn{
     font-size: 1.6rem;
@@ -227,6 +228,7 @@ li a:hover, ul li .current{
     background-attachment: fixed;
     background-blend-mode: overlay;
     background-color: rgba(0, 0, 0, 0.5);
+    overflow: hidden;
 }
 
 .center{
@@ -235,19 +237,157 @@ li a:hover, ul li .current{
     align-items: center;
 }
 
-.testimonial{
-    width: 60%;
+.testimonial-header {
     text-align: center;
-    padding: 5rem .5rem;
-    background-color: rgba(255, 255, 255, .5);
-    border-radius: 5px;
+    margin-bottom: 4rem;
 }
 
-.testimonial img{
-    width: 20%;
-    height: 20%;
+.testimonial-header p {
+    color: var(--bg-primary);
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.testimonial-header .s-head {
+    color: var(--white-text);
+    font-size: 3rem;
+    margin-bottom: 0;
+}
+
+.testimonial-slider {
+    position: relative;
+    max-width: 75rem;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slider-track-container {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.slider-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    width: 100%;
+}
+
+.slide {
+    flex: 0 0 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 5rem 6rem;
+    user-select: none;
+}
+
+.slide img {
+    width: 90px;
+    height: 90px;
     border-radius: 50%;
     object-fit: cover;
+    border: 3px solid var(--bg-primary);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    margin-bottom: 1.5rem;
+}
+
+.slide .stars {
+    color: #FFC107;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 3px;
+}
+
+.slide .slide-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+
+.slide .testimonial-text {
+    font-size: 1.6rem;
+    font-style: italic;
+    color: #444;
+    line-height: 1.6;
+    max-width: 60rem;
+    margin-bottom: 0;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--bg-primary);
+    color: var(--white-text);
+    border: none;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.slider-btn:hover {
+    background-color: #D32F2F;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.slider-btn:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.prev-btn {
+    left: -6.5rem;
+}
+
+.next-btn {
+    right: -6.5rem;
+}
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 2.5rem;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.dot.active {
+    background-color: var(--bg-primary);
+    width: 24px;
+    border-radius: 5px;
 }
 
 .q-head{
@@ -392,6 +532,35 @@ footer{
   display: block;
 }
 
+@media screen and (max-width: 900px) {
+    .testimonial-slider {
+        max-width: 90%;
+    }
+    .prev-btn {
+        left: -4rem;
+    }
+    .next-btn {
+        right: -4rem;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .prev-btn {
+        left: 1rem;
+        background-color: rgba(245, 124, 0, 0.7);
+    }
+    .next-btn {
+        right: 1rem;
+        background-color: rgba(245, 124, 0, 0.7);
+    }
+    .slide {
+        padding: 4rem 3.5rem;
+    }
+    .intro{
+        width: 100%;
+    }
+}
+
 @media screen and (max-width:600px) {
     .intro{ width: 100%;}
 
@@ -399,7 +568,15 @@ footer{
 
     .menu-items{ flex-direction: column;}
 
-    .testimonial{width: 70%;}
+    .slide {
+        padding: 3rem 2rem;
+    }
+    .slide .testimonial-text {
+        font-size: 1.4rem;
+    }
+    .slider-btn {
+        display: none;
+    }
 
     .order{width: 100%;}
     .order-box{padding: .5rem;}

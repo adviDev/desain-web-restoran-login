@@ -114,25 +114,72 @@ Kini, Bakso Mentari siap memanjakan lidah Anda yang berlokasi di Jl. Komyos Suda
             </div>
         </section>
         <section class="testimonial-section">
-            <div class="container center">
-                <div class="testimonial">
+            <div class="container">
+                <div class="testimonial-header">
                     <p>Testimoni</p>
                     <h2 class="s-head">Ulasan Pelanggan</h2>
-                    <img src="images/profil/rian_kurniawan.jpg" alt="">
-                    <h4 class="q-head">Rian Kurniawan</h4>
-                    <p>
+                </div>
+                <div class="testimonial-slider">
+                    <button class="slider-btn prev-btn" aria-label="Sebelumnya">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="slider-track-container">
+                        <div class="slider-track">
+                            <!-- Slide 1 -->
+                            <div class="slide">
+                                <img src="images/profil/rian_kurniawan.jpg" alt="Rian Kurniawan">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <h4 class="slide-name">Rian Kurniawan</h4>
+                                <p class="testimonial-text">
 "Gak sengaja mampir ke sini pas jam makan siang dan langsung jatuh cinta sama Bakso Uratnya! Dagingnya berasa banget, kuahnya gurih alami dan gak bikin seret di tenggorokan. Bakso Dower-nya juga juara buat yang suka pedes. Tempatnya bersih, pelayanannya cepet banget. Bakal jadi langganan sih ini!"
-                    </p>
-                    <img src="images/profil/dewi_lestari.jpg" alt="">
-                    <h4 class="q-head">Dewi Lestari</h4>
-                    <p>
+                                </p>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="slide">
+                                <img src="images/profil/dewi_lestari.jpg" alt="Dewi Lestari">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <h4 class="slide-name">Dewi Lestari</h4>
+                                <p class="testimonial-text">
 "Favorit keluarga saya kalau weekend! Anak-anak suka banget sama Bakso Tenis karena ada telur utuh di dalamnya, sedangkan suami cocok banget sama Mie Ayam Bakso-nya yang porsinya ngenyangin. Harganya sangat ramah di kantong untuk rasa se-premium ini. Sukses terus Bakso Mentari!"
-                    </p>
-                    <img src="images/profil/andika_pratama.jpg" alt="">
-                    <h4 class="q-head">Andika Pratama</h4>
-                    <p>
+                                </p>
+                            </div>
+                            <!-- Slide 3 -->
+                            <div class="slide">
+                                <img src="images/profil/andika_pratama.jpg" alt="Andika Pratama">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <h4 class="slide-name">Andika Pratama</h4>
+                                <p class="testimonial-text">
 "Rekomendasi dari temen kantor dan ternyata emang beneran enak. Bakso Kikilnya kenyal empuk, gak alot sama sekali. Kuahnya seger banget apalagi pas ditambah sambal dan perasan jeruk. Pas jam makan malam agak antre, tapi untungnya pelayanannya sigap. Worth it banget buat dicoba!"
-                    </p>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="slider-btn next-btn" aria-label="Berikutnya">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="slider-dots">
+                    <span class="dot active" data-slide="0"></span>
+                    <span class="dot" data-slide="1"></span>
+                    <span class="dot" data-slide="2"></span>
                 </div>
             </div>
         </section>
@@ -265,7 +312,7 @@ Kini, Bakso Mentari siap memanjakan lidah Anda yang berlokasi di Jl. Komyos Suda
         </svg>
     </button>
     <script>
-
+        // Tombol Back to Top
         const backToTopButton = document.getElementById("btnBackToTop");
 
         window.onscroll = function() {
@@ -274,17 +321,130 @@ Kini, Bakso Mentari siap memanjakan lidah Anda yang berlokasi di Jl. Komyos Suda
 
         function scrollFunction() {
             if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-            backToTopButton.style.display = "block";
+                backToTopButton.style.display = "block";
             } else {
-            backToTopButton.style.display = "none";
+                backToTopButton.style.display = "none";
             }
         }
         backToTopButton.addEventListener("click", function() {
             window.scrollTo({
-            top: 0,
-            behavior: "smooth" 
+                top: 0,
+                behavior: "smooth" 
             });
         });
+
+        // Testimonial Slider
+        const track = document.querySelector('.slider-track');
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const nextButton = document.querySelector('.next-btn');
+        const prevButton = document.querySelector('.prev-btn');
+        const dots = Array.from(document.querySelectorAll('.dot'));
+        
+        let currentSlideIndex = 0;
+        let autoplayTimer = null;
+
+        function updateSlider(index) {
+            if (index >= slides.length) {
+                currentSlideIndex = 0;
+            } else if (index < 0) {
+                currentSlideIndex = slides.length - 1;
+            } else {
+                currentSlideIndex = index;
+            }
+
+            // Geser track
+            track.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+
+            // Perbarui dot aktif
+            dots.forEach((dot, idx) => {
+                if (idx === currentSlideIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Event listener untuk tombol navigasi
+        nextButton.addEventListener('click', () => {
+            updateSlider(currentSlideIndex + 1);
+            resetAutoplay();
+        });
+
+        prevButton.addEventListener('click', () => {
+            updateSlider(currentSlideIndex - 1);
+            resetAutoplay();
+        });
+
+        // Event listener untuk dot indikator
+        dots.forEach((dot, idx) => {
+            dot.addEventListener('click', () => {
+                updateSlider(idx);
+                resetAutoplay();
+            });
+        });
+
+        // Fungsi Autoplay
+        function startAutoplay() {
+            if (!autoplayTimer) {
+                autoplayTimer = setInterval(() => {
+                    updateSlider(currentSlideIndex + 1);
+                }, 5000);
+            }
+        }
+
+        function stopAutoplay() {
+            if (autoplayTimer) {
+                clearInterval(autoplayTimer);
+                autoplayTimer = null;
+            }
+        }
+
+        function resetAutoplay() {
+            stopAutoplay();
+            startAutoplay();
+        }
+
+        // Jeda autoplay saat kursor di atas slider, lanjutkan saat keluar
+        const sliderContainer = document.querySelector('.testimonial-slider');
+        sliderContainer.addEventListener('mouseenter', stopAutoplay);
+        sliderContainer.addEventListener('mouseleave', startAutoplay);
+
+        // Dukungan gestur geser (Touch Swipe) untuk Mobile
+        let startX = 0;
+        let endX = 0;
+
+        sliderContainer.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            stopAutoplay();
+        }, { passive: true });
+
+        sliderContainer.addEventListener('touchmove', (e) => {
+            endX = e.touches[0].clientX;
+        }, { passive: true });
+
+        sliderContainer.addEventListener('touchend', () => {
+            const threshold = 50; // Jarak minimum geser (pixel)
+            const swipeDistance = startX - endX;
+
+            if (Math.abs(swipeDistance) > threshold && endX !== 0) {
+                if (swipeDistance > 0) {
+                    // Geser ke kiri -> slide berikutnya
+                    updateSlider(currentSlideIndex + 1);
+                } else {
+                    // Geser ke kanan -> slide sebelumnya
+                    updateSlider(currentSlideIndex - 1);
+                }
+            }
+            
+            // Reset koordinat
+            startX = 0;
+            endX = 0;
+            startAutoplay();
+        });
+
+        // Jalankan autoplay saat halaman dimuat
+        startAutoplay();
 
         // Mengambil tahun saat ini secara *real-time* dari sistem perangkat
         document.getElementById('tahun-otomatis').innerText = new Date().getFullYear();
